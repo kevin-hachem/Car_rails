@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  brand: one
+  category: one
+  location: one
+  title: MyString
+  description: MyText
+  price: 9.99
+  year: 1
+  mileage: 1
+  status: MyString
+  is_featured: false
+  slug: MyString
+  current_horsepower: 1
+
+two:
+  user: two
+  brand: two
+  category: two
+  location: two
+  title: MyString
+  description: MyText
+  price: 9.99
+  year: 1
+  mileage: 1
+  status: MyString
+  is_featured: false
+  slug: MyString
+  current_horsepower: 1

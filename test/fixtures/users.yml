@@ -1,0 +1,18 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+	email: buyer@example.com
+	encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+	first_name: Buyer
+	last_name: One
+	is_active: true
+	is_admin: false
+
+two:
+	email: seller@example.com
+	encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+	first_name: Seller
+	last_name: Two
+	is_active: true
+	is_admin: false
+# column: value

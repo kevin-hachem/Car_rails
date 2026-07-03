@@ -1,0 +1,87 @@
+erDiagram
+	direction TB
+	"ActiveStorage::Attachment" {
+		string name
+		string record_type
+	}
+	"ActiveStorage::Blob" {
+		integer byte_size
+		string checksum
+		string content_type
+		string filename
+		string key
+		text metadata
+		string service_name
+	}
+	"ActiveStorage::VariantRecord" {
+		string variation_digest
+	}
+	Brand {
+		integer base_horsepower
+		string name
+	}
+	Car {
+		integer current_horsepower
+		text description
+		boolean is_featured
+		integer mileage
+		decimal price
+		string slug
+		string status
+		string title
+		integer year
+	}
+	CarImage {
+		integer position
+	}
+	CarSpec {
+		string key
+		string value
+	}
+	Category {
+		string name
+	}
+	Conversation {
+	}
+	Favorite {
+	}
+	Location {
+		string city
+		string country
+		string region
+	}
+	Message {
+		text body
+		boolean is_read
+	}
+	User {
+		string email
+		string encrypted_password
+		string first_name
+		boolean is_active
+		boolean is_admin
+		string last_name
+		datetime remember_created_at
+		datetime reset_password_sent_at
+		string reset_password_token
+	}
+	"ActiveStorage::VariantRecord" ||--}o "ActiveStorage::Blob" : ""
+	Record ||--|o "ActiveStorage::Attachment" : ""
+	"ActiveStorage::Blob" ||--|o "ActiveStorage::Attachment" : ""
+	"ActiveStorage::VariantRecord" ||--|o "ActiveStorage::Attachment" : ""
+	CarImage ||--|o "ActiveStorage::Attachment" : ""
+	"ActiveStorage::Blob" ||--}o "ActiveStorage::Attachment" : ""
+	"ActiveStorage::Blob" o|..|o "ActiveStorage::Blob" : ""
+	User ||--}o Car : ""
+	User ||--}o Conversation : ""
+	User ||--}o Message : ""
+	User ||--}o Favorite : ""
+	Conversation ||--}o Message : ""
+	Location ||--}o Car : ""
+	Car ||--}o Favorite : ""
+	Car ||--}o Conversation : ""
+	Category ||--}o Car : ""
+	Car ||--}o CarSpec : ""
+	Car ||--}o CarImage : ""
+	CarImage o|..|o "ActiveStorage::Blob" : ""
+	Brand ||--}o Car : ""
